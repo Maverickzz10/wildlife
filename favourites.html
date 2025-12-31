@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favourite Animals</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="top-nav">
+        <h1>My Favourites</h1>
+    </header>
+
+    <main id="fav-list" class="animal-list">
+        </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html"><span>🏠</span>Home</a>
+        <a href="animals.html"><span>🦔</span>Animals</a>
+        <a href="map.html"><span>📍</span>Map</a>
+        <a href="help.html"><span>🛡️</span>Help</a>
+        <a href="favourites.html" class="active"><span>⭐</span>Saved</a>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const container = document.getElementById('fav-list');
+            const favIds = JSON.parse(localStorage.getItem('favAnimals') || '[]');
+
+            if (favIds.length === 0) {
+                container.innerHTML = '<p style="padding: 2rem; text-align: center;">You haven\'t saved any animals yet! Go to the Animals page to add some.</p>';
+                return;
+            }
+
+            const response = await fetch('data/animals.json');
+            const allAnimals = await response.json();
+            const favAnimals = allAnimals.filter(a => favIds.includes(a.id));
+
+            container.innerHTML = favAnimals.map(animal => `
+                <article class="card">
+                    <div class="card-content">
+                        <h3>${animal.name}</h3>
+                        <a href="animal-detail.html?id=${animal.id}" class="btn">View Details</a>
+                        <button onclick="removeFav(${animal.id})" style="background:none; border:none; color:red; cursor:pointer; padding:10px;">Remove 🗑️</button>
+                    </div>
+                </article>
+            `).join('');
+        });
+
+        function removeFav(id) {
+            let favs = JSON.parse(localStorage.getItem('favAnimals') || '[]');
+            favs = favs.filter(item => item !== id);
+            localStorage.setItem('favAnimals', JSON.stringify(favs));
+            location.reload();
+        }
+    </script>
+</body>
+</html>

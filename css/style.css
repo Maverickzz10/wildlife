@@ -1,0 +1,102 @@
+:root {
+    --primary: #2d5a27;
+    --accent: #fbc02d;
+    --bg: #f4f4f4;
+    --text: #333;
+    --card-bg: #fff;
+    --nav-height: 70px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #121212;
+        --text: #e0e0e0;
+        --card-bg: #1e1e1e;
+    }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: var(--nav-height);
+}
+
+header.top-nav {
+    background: var(--primary);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Mobile Bottom Nav */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: var(--nav-height);
+    background: var(--card-bg);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #ccc;
+    z-index: 1000;
+}
+
+.bottom-nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 48px;
+}
+
+.bottom-nav a.active { color: var(--primary); font-weight: bold; }
+.bottom-nav span { font-size: 1.5rem; }
+
+/* Grid Layouts */
+.animal-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.card img { width: 100%; height: 200px; object-fit: cover; }
+.card-content { padding: 1rem; }
+
+/* Children's Page */
+.kids-page { background: #e3f2fd; color: #01579b; min-height: 100vh; padding: 1rem; }
+.kids-btn { 
+    display: block; width: 100%; padding: 2rem; margin: 1rem 0;
+    font-size: 1.5rem; border-radius: 20px; border: none;
+    background: var(--accent); cursor: pointer;
+}
+
+/* Tablet Overrides */
+@media (min-width: 768px) {
+    body { padding-bottom: 0; padding-top: var(--nav-height); }
+    .bottom-nav { 
+        top: 0; bottom: auto; height: var(--nav-height); 
+        justify-content: flex-end; padding-right: 2rem;
+    }
+    .bottom-nav a { margin-left: 2rem; }
+    .animal-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+.hidden { display: none; }

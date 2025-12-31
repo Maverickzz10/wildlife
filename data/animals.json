@@ -1,0 +1,29 @@
+[
+    {
+        "id": 1,
+        "name": "European Hedgehog",
+        "scientific": "Erinaceus europaeus",
+        "description": "The UK's only spiny mammal, essential for garden health.",
+        "fact": "Hedgehogs can travel up to 2km a night looking for food!",
+        "coords": {"lat": 53.4084, "lng": -2.9916},
+        "image": "hedgehog.webp"
+    },
+    {
+        "id": 2,
+        "name": "Red Fox",
+        "scientific": "Vulpes vulpes",
+        "description": "Adaptable and intelligent, foxes are common across Merseyside.",
+        "fact": "A fox's tail is called a 'brush'.",
+        "coords": {"lat": 53.4090, "lng": -2.9920},
+        "image": "fox.webp"
+    },
+    {
+        "id": 3,
+        "name": "Barn Owl",
+        "scientific": "Tyto alba",
+        "description": "A ghostly silent hunter found across British farmland.",
+        "fact": "Their hearing is so good they can catch mice under deep snow.",
+        "coords": {"lat": 53.4075, "lng": -2.9905},
+        "image": "owl.webp"
+    }
+]
